@@ -4,6 +4,7 @@
 #include <map/Map.hpp>
 #include <states/GameState.hpp>
 #include <iomanip>
+#include <sstream>
 #include <tiles/Tile.hpp>
 #include <weapons/Weapon.hpp>
 #include <iostream>
