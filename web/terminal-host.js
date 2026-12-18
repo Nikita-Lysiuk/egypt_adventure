@@ -73,6 +73,11 @@
 			queue.length = 0;
 			term.reset();
 			return window.createEgyptAdventure({
+				// .wasm and .data live next to the script, not next to the page.
+				locateFile: function (path) { return new URL(path, new URL(scriptUrl, document.baseURI)).href; },
+				// Surface loading/runtime failures in the terminal instead of a silent black screen.
+				printErr: function (text) { term.write("\x1b[31m" + text + "\x1b[0m\r\n"); },
+				onAbort: function (what) { term.write("\r\n\x1b[31mAborted: " + what + "\x1b[0m\r\n"); },
 				egyptTerminal: {
 					readKey: readKey,
 					echo: function (code) {
