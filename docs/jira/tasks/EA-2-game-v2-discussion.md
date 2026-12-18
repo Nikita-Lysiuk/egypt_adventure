@@ -1,6 +1,6 @@
 # EA-2 — Discuss and plan Egypt Adventure v2
 
-- **Status:** In Progress (discussion)
+- **Status:** On Hold (until ~summer 2027)
 - **Created:** 2026-12-18
 - **Blocked by:** EA-1 (discussed after the portfolio)
 
@@ -54,6 +54,37 @@ Claude's position (to be confirmed by the owner):
 - First code: hand-made room, grid movement, pixel-perfect camera **and torch light/darkness** — light is the core
   of the horror, so prove it first.
 
+### 2026-12-18 — second round: decisions
+
+- **Engine: Rust + Bevy.** Godot is disliked; Unity/UE5 are heavy and 3D-oriented. No editor is fine: Claude helps
+  more through code than a human-oriented editor would. Shipping fast is not a goal.
+- **Perspective: top-down 3/4** (the second mockup). Isometric dropped.
+- **Own 2D lighting** is a feature, not a risk: a unique light system built around torches.
+- **Real-time, not turn-based.** Turn-based was a terminal limitation (no 60 fps in a console), not a design choice.
+  Real-time brings back tension. Movement feel close to *The Escapists 2*: tile world, free-ish movement.
+- **Essential experience (Schell, Lens of Essential Experience):** *the player worries about the torch, and is
+  afraid when it gets dark.* Reference: *Amnesia* (matches → torch here).
+- Every mechanic is redesigned from scratch, one at a time; many v1 decisions came from console limits.
+  Monster variety, VFX, outlines and effects can finally be shown.
+- **Art: nano-banana (already paid for)**, not dedicated pixel-art generators (too "pure pixel", paid).
+  The look is "high-res pixel-ish", not strict pixel art, so no strict grid/palette pipeline. Needs a reusable
+  prompt workflow/skill instead of describing the style every time.
+- Second skeleton strip is consistent enough. Note: the last frame regrows the thrown arm; with the v1 rule
+  "skeleton damages itself when attacking" it could stay one-armed instead.
+- First Bevy step when work starts: only the hero walking in a hand-made room (no monsters).
+
+### 2026-12-18 — timing
+
+The owner has ~8 h/day split between university and another game (*Nocturne*, UE5 co-op puzzle). Starting a big
+game now looks risky; Bevy is still pre-1.0. Possible alternatives later: wait for summer, or Godot with a friend.
+
+Claude's view: a full roguelike in a month of vibe-coding is unrealistic; a vertical slice (one room/floor, torch,
+darkness, one enemy) is roughly a month of focused work. Parking the code until summer is sensible. Engine-free
+work can continue in small sessions without hurting Nocturne: the v2 design doc (EA-3) and the art workflow (EA-4).
+Re-decide engine and start in summer.
+
 ## Follow-up tasks
 
-_None yet._
+- EA-3 — v2 design document (engine-agnostic)
+- EA-4 — nano-banana asset workflow (reusable skill)
+- EA-5 — Bevy prototype: hero walks in a hand-made room

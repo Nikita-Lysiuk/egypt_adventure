@@ -12,7 +12,7 @@ No cards, no UI. Plain Markdown that Claude maintains and the owner asks about
 ## Rules
 
 - IDs are `EA-<n>`, never reused.
-- Statuses: `Backlog` → `Todo` → `In Progress` → `Done` (or `Dropped`).
+- Statuses: `Backlog` → `Todo` → `In Progress` → `Done` (or `Dropped`). `On Hold` = paused on purpose, with the reason in the task.
 - Status changes are made in both `BOARD.md` and the task file.
 - Discussion results go into the task's **Notes** section with a date (YYYY-MM-DD).
 - A decision that affects more than one task also goes into `DECISIONS.md`.
