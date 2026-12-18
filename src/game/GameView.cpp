@@ -10,7 +10,7 @@
 #include <iostream>
 #include <items/ThrowableItem.hpp>
 #include "utils/EventManager.hpp"
-#include <unistd.h>
+#include "platform/Terminal.hpp"
 #include <items/amulets/Amulet.hpp>
 
 GameView::GameView(int width, int height)
@@ -30,11 +30,7 @@ void GameView::render(GameState& gameState)
 	int startY = std::max(0, player->getY() - viewportHeight / 2);
 	int endY = std::min(map->getHeight(), player->getY() + viewportHeight / 2);
 
-#ifdef _WIN32
-	system("cls");
-#else
-	system("clear");
-#endif
+	terminal::clearScreen();
 
 	for (int y = startY; y < endY; ++y) {
 		std::ostringstream row;
@@ -84,11 +80,7 @@ void GameView::renderInventory(GameState& gameState) const
 	auto player = gameState.getPlayer();
 	const auto& inventory = player->getInventory();
 
-#ifdef _WIN32
-	system("cls");
-#else
-	system("clear");
-#endif
+	terminal::clearScreen();
 
 	const std::string CYAN = "\033[36m";
 	const std::string RESET = "\033[0m";
@@ -113,14 +105,13 @@ void GameView::renderInventory(GameState& gameState) const
 
 	std::cout << "Choose an item by entering its name, or press 'q' to exit inventory" << std::endl;
 
-	std::string input;
-	getline(std::cin, input);
+	std::string input = terminal::readLine();
 	if (input == "q") { gameState.setIsInventoryOpen(false); return; }
 
 	auto item = inventory.getItem(input);
 	if (!item.has_value()) {
 		std::cout << "There are no items with name " << input << std::endl;
-		sleep(3);
+		terminal::sleepSeconds(3);
 		return;
 	}
 
@@ -136,11 +127,7 @@ void GameView::renderAmuletMenu(GameState& gameState) const
 	auto player = gameState.getPlayer();
 	const auto& activeAmulets = player->getActiveAmulets();
 
-#ifdef _WIN32
-	system("cls");
-#else
-	system("clear");
-#endif
+	terminal::clearScreen();
 
 	int index = 0;
 	const std::string CYAN = "\033[36m";
@@ -160,13 +147,12 @@ void GameView::renderAmuletMenu(GameState& gameState) const
 
 	std::cout << "Choose an amulet by entering its index to deactivate it, or press 'q' to exit amulet menu" << std::endl;
 
-	std::string input;
-	getline(std::cin, input);
+	std::string input = terminal::readLine();
 	if (input == "q") { gameState.setIsActiveAmuletsMenuOpen(false); return; }
 
 	if (std::stoi(input) >= activeAmulets.size() || std::stoi(input) < 0) {
 		std::cout << "Invalid amulet index" << std::endl;
-		sleep(3);
+		terminal::sleepSeconds(3);
 		return;
 	}
 
@@ -195,14 +181,13 @@ void GameView::handleThrowableItem(GameState& gameState, std::shared_ptr<Throwab
 
 	if (entitiesInRange.empty()) {
 		std::cout << "No entities in range to throw the " + item->getName() << std::endl;
-		sleep(3);
+		terminal::sleepSeconds(3);
 		return;
 	}
 
 	std::cout << "Choose a target by entering its index or -1 to cancel" << std::endl;
 
-	int targetIndex = 0;
-	std::cin >> targetIndex;
+	int targetIndex = terminal::readInt();
 
 	if (targetIndex == -1) {
 		return;
@@ -213,7 +198,7 @@ void GameView::handleThrowableItem(GameState& gameState, std::shared_ptr<Throwab
 		player->getInventory().useItem(item->getName(), target);
 	} else {
 		std::cout << "Invalid target index" << std::endl;
-		sleep(3);
+		terminal::sleepSeconds(3);
 	}
 }
 

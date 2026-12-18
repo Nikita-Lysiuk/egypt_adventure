@@ -15,13 +15,7 @@
 #include "commands/InventoryCommand.hpp"
 #include "entities/Character.hpp"
 
-#ifdef _WIN32
-#include <conio.h>
-#else
-#include <termios.h>
-#include <unistd.h>
-#include <cstdio>
-#endif
+#include "platform/Terminal.hpp"
 
 InputHandler::InputHandler(GameState& gameState) : gameState(gameState)
 {
@@ -86,18 +80,5 @@ std::shared_ptr<Command> InputHandler::attackCommand()
 
 char InputHandler::getInput() const
 {
-	char input;
-#ifdef _WIN32
-	input = _getch();
-#else
-	struct termios oldt{}, newt{};
-	tcgetattr(STDIN_FILENO, &oldt);
-	newt = oldt;
-	newt.c_lflag &= ~(ICANON | ECHO);
-	tcsetattr(STDIN_FILENO, TCSANOW, &newt);
-	input = static_cast<char>(getchar());
-	tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
-#endif
-
-	return input;
+	return terminal::readKey();
 }

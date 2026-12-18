@@ -29,3 +29,6 @@ src/output/
 # Directories
 build/
 cmake-build-debug/
+# Web build
+build-web/
+web/dist/

@@ -3,6 +3,7 @@
 //
 
 #include "BSPTree.hpp"
+#include <cstdlib>
 #include <functional>
 
 BSPTree::BSPTree(int width, int height)

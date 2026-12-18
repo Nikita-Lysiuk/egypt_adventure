@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Egypt Adventure — genesis (web)</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.min.css">
+	<style>
+		html, body { margin: 0; height: 100%; background: #111; color: #aaa; font-family: Menlo, Consolas, monospace; }
+		main { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+		#screen { padding: 8px; background: #000; border: 1px solid #333; }
+		p { margin: 0; font-size: 12px; }
+	</style>
+</head>
+<body>
+	<main>
+		<div id="screen"></div>
+		<p>WASD move · F shoot · R reload · E interact · I inventory · K amulets · Esc quit — click the terminal to focus</p>
+	</main>
+	<script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js"></script>
+	<script src="terminal-host.js"></script>
+	<script>
+		EgyptAdventure.mount(document.getElementById("screen"), { scriptUrl: "dist/egypt_adventure.js" })
+			.catch(function (e) { document.getElementById("screen").textContent = e.message; });
+	</script>
+</body>
+</html>
