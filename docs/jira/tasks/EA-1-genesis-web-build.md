@@ -42,18 +42,22 @@ original code as possible, so the portfolio can embed it.
 
 ## Notes
 
+- 2026-12-18 — Implemented on `genesis-web` (commit fc17e40). wasm ≈ 900 KB. Also fixed two missing includes
+  (`<sstream>` in GameView.hpp, `<cstdlib>` in BSPTree.cpp) that only stricter compilers reject.
+  Arrow keys are filtered in JS (their ESC byte would quit the game). Details: `web/README.md` on that branch.
 - 2026-12-18 — `genesis` pushed to GitHub.
 - 2026-12-18 — Task rescoped from "discuss the portfolio world" to "web build of the game". Portfolio notes moved to
   `~/dev/island-portfolio/docs`.
 
 ## Subtasks
 
-- [ ] Branch `genesis-web` from `genesis`
-- [ ] Terminal abstraction (native = original behavior, web = JS bridge)
-- [ ] Emscripten target in CMake (ASYNCIFY, exceptions, preload config, MODULARIZE)
-- [ ] `web/index.html` test page with xterm.js
-- [ ] Game over → press any key → restart
-- [ ] Play-test in the browser
+- [x] Branch `genesis-web` from `genesis`
+- [x] Terminal abstraction (native = original behavior, web = JS bridge)
+- [x] Emscripten target in CMake (ASYNCIFY, exceptions, preload config, MODULARIZE)
+- [x] `web/index.html` test page with xterm.js
+- [x] Game over → press any key → restart
+- [x] Headless test in Node (moves, inventory, amulets, invalid input, game over, 3 restarts)
+- [ ] Play-test in a real browser (owner)
 - [ ] Push `genesis-web`
 
 ## Follow-up tasks
