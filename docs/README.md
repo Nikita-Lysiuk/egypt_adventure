@@ -14,4 +14,5 @@ Everything in `docs/` is written in English.
 | Branch | Purpose |
 |--------|---------|
 | `genesis` | Frozen v1: the first, rough, hand-written university version (late 2024 – early 2025). No final boss. Not developed further. |
+| `genesis-web` | Planned (EA-1): browser build of `genesis` with Emscripten + xterm.js, for the portfolio. |
 | `main` | Planning and docs; future work starts here. |

@@ -16,7 +16,7 @@ complete and fun, and add the ending with the final boss.
 ## Open questions
 
 - Stay on C++ or rewrite in Rust (Bevy)? What do we gain or lose either way?
-- Does v2 also need to run in the browser (for the portfolio hut, EA-1)?
+- Does v2 also need to run in the browser (second screen in the portfolio, see EA-1)?
 - What is the essential experience (Schell, Lens of Essential Experience)? Survival horror? Tactics?
 - What from the v1 GDD stays, changes or goes? (`docs/design/gdd-v1.md`)
 - Art: who makes the pixel art, what style?
