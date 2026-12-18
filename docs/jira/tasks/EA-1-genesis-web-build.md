@@ -1,6 +1,6 @@
 # EA-1 — Web build of `genesis` for the portfolio
 
-- **Status:** In Progress (discussion)
+- **Status:** In Progress (implementation)
 - **Created:** 2026-12-18
 - **Blocks:** EA-2 (game v2 is discussed after this)
 
@@ -27,20 +27,34 @@ original code as possible, so the portfolio can embed it.
 - Work happens on branch **`genesis-web`**, created from `genesis`. `genesis` itself stays frozen.
 - The result is later copied into the portfolio repo.
 
-## Open questions
+## Decisions (2026-12-18, after discussion)
 
-- Blocking input: Emscripten **ASYNCIFY** (minimal code changes, bigger/slower wasm) vs rewriting the loop as
-  `tick(input)` (cleaner, but changes more original code)?
-- How keys from xterm.js reach the game (stdin shim vs a small JS→C++ bridge).
-- Config file: `--preload-file` / `--embed-file` into the virtual FS, fix the relative path.
-- Game over / restart: v1 ends the loop on game over — what does the screen show then?
-- Should the web build fix gameplay bugs, or ship v1 exactly as it was ("a relic")?
-- Standalone demo page in this repo (`web/index.html` + xterm.js) to test before handing over?
+1. **ASYNCIFY** for blocking input: the original loop keeps calling `getchar`/`getline`/`sleep`;
+   Emscripten pauses wasm while waiting for a key. No rewrite into `tick(input)`.
+2. **Key bridge:** xterm.js pushes keys into a JS queue; the web build reads it via `EM_ASYNC_JS`.
+   Output goes `Module.print` → `term.write`. Screen clear becomes `\033[2J\033[H`. Desktop build unchanged.
+3. **Config:** `assets/configs` is preloaded into the wasm virtual FS; the `../assets/...` path resolves from `/`.
+4. **No gameplay changes.** The point is authenticity: "my first game", rough and crooked as it was.
+   Only changes needed to run in a browser are allowed.
+5. **Game over → "press any key" → restart** (JS re-creates the wasm module, so the `GameState` singleton is fresh).
+   This was missing in v1.
+6. **Test page** `web/index.html` with xterm.js in the branch, to play locally now.
 
 ## Notes
 
+- 2026-12-18 — `genesis` pushed to GitHub.
 - 2026-12-18 — Task rescoped from "discuss the portfolio world" to "web build of the game". Portfolio notes moved to
   `~/dev/island-portfolio/docs`.
+
+## Subtasks
+
+- [ ] Branch `genesis-web` from `genesis`
+- [ ] Terminal abstraction (native = original behavior, web = JS bridge)
+- [ ] Emscripten target in CMake (ASYNCIFY, exceptions, preload config, MODULARIZE)
+- [ ] `web/index.html` test page with xterm.js
+- [ ] Game over → press any key → restart
+- [ ] Play-test in the browser
+- [ ] Push `genesis-web`
 
 ## Follow-up tasks
 
