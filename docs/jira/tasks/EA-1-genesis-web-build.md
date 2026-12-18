@@ -1,6 +1,6 @@
 # EA-1 — Web build of `genesis` for the portfolio
 
-- **Status:** In Progress (implementation)
+- **Status:** Done (2026-12-18)
 - **Created:** 2026-12-18
 - **Blocks:** EA-2 (game v2 is discussed after this)
 
@@ -42,6 +42,8 @@ original code as possible, so the portfolio can embed it.
 
 ## Notes
 
+- 2026-12-18 — First browser run showed a black screen: `.data` was requested next to the page, not in `dist/`.
+  Fixed with `locateFile`; load errors now print in the terminal. Owner confirmed it works. Branch pushed.
 - 2026-12-18 — Implemented on `genesis-web` (commit fc17e40). wasm ≈ 900 KB. Also fixed two missing includes
   (`<sstream>` in GameView.hpp, `<cstdlib>` in BSPTree.cpp) that only stricter compilers reject.
   Arrow keys are filtered in JS (their ESC byte would quit the game). Details: `web/README.md` on that branch.
@@ -57,8 +59,8 @@ original code as possible, so the portfolio can embed it.
 - [x] `web/index.html` test page with xterm.js
 - [x] Game over → press any key → restart
 - [x] Headless test in Node (moves, inventory, amulets, invalid input, game over, 3 restarts)
-- [ ] Play-test in a real browser (owner)
-- [ ] Push `genesis-web`
+- [x] Play-test in a real browser (owner)
+- [x] Push `genesis-web`
 
 ## Follow-up tasks
 
